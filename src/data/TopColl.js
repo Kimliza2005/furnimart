@@ -118,16 +118,6 @@ const topColl = [
     rating: 4.5,
     colors: ['#fbe1dc', '#d1d1d1', '#f5e8d5'],
     cover: '/images/topColl/23.jpg'
-  },
-  {
-    id: 12,
-    name: '麒麟饰品',
-    // slug: 'modern-sofa',
-    price: 50,
-    priceSale: 50,
-    rating: 4.5,
-    colors: ['#fbe1dc', '#d1d1d1', '#f5e8d5'],
-    cover: '/images/topColl/23.jpg'
   }
 ];
 
