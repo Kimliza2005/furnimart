@@ -64,7 +64,7 @@
 // import { Grid, Typography, Box } from '@mui/material';
 // // import { IoIosArrowForward } from 'react-icons/io';
 // import ProductCard from 'src/components/cards/product';
-// import products from 'src/data/TopColl'; // ⬅️ Importing static product data
+// import products from 'src/data/TopColl';
 
 // export default function TopCollections() {
 //   return (

@@ -317,6 +317,7 @@ const ProductDetailsDialog = dynamic(() => import('../dialog/productDetails'));
 // ----------------------------------------------------------------------
 
 export default function ShopProductCard({ product, loading }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const theme = useTheme();
   const isTablet = useMediaQuery('(max-width:900px)');
@@ -367,10 +368,12 @@ export default function ShopProductCard({ product, loading }) {
         )}
 
         <Box
-          component={Link}
-          href={linkTo}
+          // component={Link}
+          // href={linkTo}
+          onClick={() => router.push(linkTo)}
           sx={{
             position: 'relative',
+            cursor: 'pointer',
             width: '100%',
             bgcolor: loading ? 'transparent' : 'common.white',
             cursor: 'pointer',
@@ -472,6 +475,7 @@ export default function ShopProductCard({ product, loading }) {
 // ----------------------------------------------------------------------
 
 import { useState } from 'react';
+import { useRouter } from 'next-nprogress-bar';
 
 ShopProductCard.propTypes = {
   product: PropTypes.shape({
