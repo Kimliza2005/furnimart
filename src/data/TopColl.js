@@ -118,16 +118,6 @@ const topColl = [
     rating: 4.5,
     colors: ['#fbe1dc', '#d1d1d1', '#f5e8d5'],
     cover: '/images/topColl/23.jpg'
-  },
-  {
-    id: 13,
-    name: 'ឈុឆុងតែ',
-    // slug: 'modern-sofa',
-    price: 20,
-    priceSale: 20,
-    rating: 4.5,
-    colors: ['#fbe1dc', '#d1d1d1', '#f5e8d5'],
-    cover: '/images/topColl/24.jpg'
   }
 ];
 
