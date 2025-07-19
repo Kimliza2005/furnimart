@@ -131,8 +131,8 @@
 
 import React from 'react';
 import { Grid, Typography, Box } from '@mui/material';
-import ProductCard from 'src/components/cards/product'; // Make sure the path is correct
-import products from 'src/data/TopColl'; // Your static product data
+import ProductCard from 'src/components/cards/product';
+import products from 'src/data/TopColl';
 
 export default function TopCollections() {
   return (
@@ -153,10 +153,11 @@ export default function TopCollections() {
                 name: item.name,
                 slug: item.slug,
                 image: {
-                  url: item.cover // Ensure this URL/path is correct and accessible
+                  url: item.cover
                 },
                 price: item.price,
-                available: 10, // Or get real availability if you have it
+                priceSale: item.priceSale,
+                available: 10,
                 colors: item.colors,
                 averageRating: item.rating
               }}
