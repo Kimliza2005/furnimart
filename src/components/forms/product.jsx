@@ -32,9 +32,9 @@ import { useRouter } from 'next-nprogress-bar';
 import UploadMultiFile from 'src/components/upload/UploadMultiFile';
 import { fCurrency } from 'src/utils/formatNumber';
 import axios from 'axios';
+import { generateSlug } from 'src/utils/slugify';
 // ----------------------------------------------------------------------
 
-const GENDER_OPTION = ['men', 'women', 'kids', 'others'];
 const STATUS_OPTIONS = ['sale', 'new', 'regular', 'disabled'];
 const LabelStyle = styled(Typography)(({ theme }) => ({
   ...theme.typography.subtitle2,
@@ -50,8 +50,8 @@ export default function ProductForm({
   currentProduct,
 
   categoryLoading = false,
-  isInitialized = false,
-  brands
+  isInitialized = false
+  // brands
 }) {
   const router = useRouter();
   const [loading, setloading] = React.useState(false);
@@ -78,7 +78,7 @@ export default function ProductForm({
     category: Yup.string().required('Category is required'),
     subCategory: Yup.string().required('Sub Category is required'),
     slug: Yup.string().required('Slug is required'),
-    brand: Yup.string().required('brand is required'),
+    // brand: Yup.string().required('brand is required'),
     metaTitle: Yup.string().required('Meta title is required'),
     metaDescription: Yup.string().required('Meta description is required'),
     images: Yup.array().min(1, 'Images is required'),
@@ -87,9 +87,9 @@ export default function ProductForm({
     colors: Yup.array().required('Color is required'),
     sizes: Yup.array().required('Size is required'),
     price: Yup.number().required('Price is required'),
-    priceSale: Yup.number()
-      .required('Sale price is required')
-      .lessThan(Yup.ref('price'), 'Sale price should be smaller than price')
+    priceSale: Yup.number().required('Sale price is required')
+    // .required('Sale price is required')
+    // .lessThan(Yup.ref('price'), 'Sale price should be smaller than price')
   });
 
   const formik = useFormik({
@@ -101,9 +101,9 @@ export default function ProductForm({
       slug: currentProduct?.slug || '',
       metaTitle: currentProduct?.metaTitle || '',
       metaDescription: currentProduct?.metaDescription || '',
-      brand: currentProduct?.brand || brands[0]?._id || '',
+      // brand: currentProduct?.brand || brands[0]?._id || '',
       tags: currentProduct?.tags || [],
-      gender: currentProduct?.gender || '',
+      // gender: currentProduct?.gender || '',
       category: currentProduct?.category || (categories.length && categories[0]?._id) || '',
       subCategory: currentProduct?.subCategory || (categories.length && categories[0].subCategories[0]?._id) || '',
       status: currentProduct?.status || STATUS_OPTIONS[0],
@@ -112,8 +112,9 @@ export default function ProductForm({
       sku: currentProduct?.sku || '',
       price: currentProduct?.price || '',
       priceSale: currentProduct?.priceSale || '',
-      colors: currentProduct?.colors || '',
-      sizes: currentProduct?.sizes || '',
+      colors: currentProduct?.colors || [],
+      // sizes: currentProduct?.sizes || '',
+      sizes: currentProduct?.sizes || [],
       available: currentProduct?.available || '',
       images: currentProduct?.images || []
     },
@@ -139,26 +140,58 @@ export default function ProductForm({
     }
   });
   // handle drop
+  // const handleDrop = (acceptedFiles) => {
+  //   setloading(true);
+  //   const uploaders = acceptedFiles.map((file) => {
+  //     const formData = new FormData();
+  //     formData.append('file', file);
+  //     formData.append('upload_preset', 'my-uploads');
+  //     setFieldValue('blob', values.blob.concat(acceptedFiles));
+  //     return axios.post(
+  //       `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
+  //       formData,
+  //       config
+  //     );
+  //   });
+
+  //   axios.all(uploaders).then((data) => {
+  //     const newImages = data.map(({ data }) => ({
+  //       url: data.secure_url,
+  //       _id: data.public_id
+  //       // blob: blobs[i],
+  //     }));
+  //     setloading(false);
+  //     setFieldValue('images', values.images.concat(newImages));
+  //   });
+  // };
+  // ...existing code...
   const handleDrop = (acceptedFiles) => {
     setloading(true);
+    const config = {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    };
     const uploaders = acceptedFiles.map((file) => {
       const formData = new FormData();
       formData.append('file', file);
       formData.append('upload_preset', 'my-uploads');
       setFieldValue('blob', values.blob.concat(acceptedFiles));
-      return axios.post(`https://api.cloudinary.com/v1_1/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload`, formData);
+      return axios.post(
+        `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
+        formData,
+        config
+      );
     });
 
     axios.all(uploaders).then((data) => {
       const newImages = data.map(({ data }) => ({
         url: data.secure_url,
         _id: data.public_id
-        // blob: blobs[i],
       }));
       setloading(false);
       setFieldValue('images', values.images.concat(newImages));
     });
   };
+  // ...existing code...
   // handleAddVariants
 
   // handleRemoveAll
@@ -211,8 +244,11 @@ export default function ProductForm({
                         <TextField
                           id="product-name"
                           fullWidth
-                          {...getFieldProps('name')}
-                          onChange={handleTitleChange} // add onChange handler for title
+                          value={values.name}
+                          onChange={(e) => {
+                            setFieldValue('name', e.target.value); // update name
+                            setFieldValue('slug', generateSlug(e.target.value)); // automatically generate slug
+                          }}
                           error={Boolean(touched.name && errors.name)}
                           helperText={touched.name && errors.name}
                         />
@@ -290,7 +326,7 @@ export default function ProductForm({
                             )}
                           </FormControl>
                         </Grid>
-                        <Grid item xs={12} md={6}>
+                        {/* <Grid item xs={12} md={6}>
                           <FormControl fullWidth>
                             {isInitialized ? (
                               <Skeleton variant="text" width={100} />
@@ -314,7 +350,7 @@ export default function ProductForm({
                               </FormHelperText>
                             )}
                           </FormControl>
-                        </Grid>
+                        </Grid> */}
                         <Grid item xs={12} md={6}>
                           <LabelStyle component={'label'} htmlFor="size">
                             {'Sizes'}
@@ -374,7 +410,7 @@ export default function ProductForm({
                           />
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        {/* <Grid item xs={12} md={6}>
                           <FormControl fullWidth>
                             {isInitialized ? (
                               <Skeleton variant="text" width={80} />
@@ -403,7 +439,7 @@ export default function ProductForm({
                               </Select>
                             )}
                           </FormControl>
-                        </Grid>
+                        </Grid> */}
                         <Grid item xs={12} md={4}>
                           <FormControl fullWidth>
                             {isInitialized ? (
@@ -600,10 +636,18 @@ export default function ProductForm({
                     {isInitialized ? (
                       <Skeleton variant="rectangular" width="100%" height={56} />
                     ) : (
+                      // <TextField
+                      //   id="slug"
+                      //   fullWidth
+                      //   {...getFieldProps('slug')}
+                      //   error={Boolean(touched.slug && errors.slug)}
+                      //   helperText={touched.slug && errors.slug}
+                      // />
                       <TextField
                         id="slug"
                         fullWidth
-                        {...getFieldProps('slug')}
+                        value={values.slug} // <-- use value from Formik
+                        InputProps={{ readOnly: true }} // <-- make it read-only so users can't edit
                         error={Boolean(touched.slug && errors.slug)}
                         helperText={touched.slug && errors.slug}
                       />
@@ -728,9 +772,9 @@ ProductForm.propTypes = {
     slug: PropTypes.string,
     metaTitle: PropTypes.string,
     metaDescription: PropTypes.string,
-    brand: PropTypes.string,
+    //brand: PropTypes.string,
     tags: PropTypes.arrayOf(PropTypes.string),
-    gender: PropTypes.string,
+    // gender: PropTypes.string,
     category: PropTypes.string,
     subCategory: PropTypes.string,
     status: PropTypes.string,
@@ -746,12 +790,12 @@ ProductForm.propTypes = {
     // ... add other optional properties for currentProduct
   }),
   categoryLoading: PropTypes.bool,
-  isInitialized: PropTypes.bool,
-  brands: PropTypes.arrayOf(
-    PropTypes.shape({
-      _id: PropTypes.string.isRequired,
-      name: PropTypes.string.isRequired
-      // ... add other required properties for brands
-    })
-  )
+  isInitialized: PropTypes.bool
+  // brands: PropTypes.arrayOf(
+  //   PropTypes.shape({
+  //     _id: PropTypes.string.isRequired,
+  //     name: PropTypes.string.isRequired
+  //     // ... add other required properties for brands
+  //   })
+  // )
 };

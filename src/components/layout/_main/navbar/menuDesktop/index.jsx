@@ -11,7 +11,8 @@ import { Link, Stack } from '@mui/material';
 import NextLink from 'next/link';
 // components
 import MenuDesktopPopover from 'src/components/popover/menudesktop';
-
+//call api
+import * as api from 'src/services';
 // ----------------------------------------------------------------------
 
 MenuDesktopItem.propTypes = {
@@ -134,8 +135,14 @@ export default function MenuDesktop({ ...props }) {
 
   const [open, setOpen] = useState(false);
   const router = useRouter();
-
+  const [categories, setCategories] = useState([]);
   const [scrollPosition, setPosition] = useState(0);
+  // Fetch categories on mount
+  useEffect(() => {
+    api.getAllCategories().then((res) => {
+      setCategories(res.data);
+    });
+  }, []);
   React.useLayoutEffect(() => {
     function updatePosition() {
       setPosition(window.pageYOffset);
@@ -175,6 +182,7 @@ export default function MenuDesktop({ ...props }) {
           scrollPosition={scrollPosition}
           key={Math.random()}
           // data={categories}
+          data={links.isDropdown ? categories : []} // Pass categories only for dropdowns
           item={links}
           isLoading={false}
           pathname={pathname}

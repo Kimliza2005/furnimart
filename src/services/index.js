@@ -174,31 +174,31 @@ export const getNotification = async (page) => {
 };
 
 // brands
-export const getBrands = async (page, search) => {
-  const { data } = await http.get(`/admin/brands?search=${search}&page=${page}`);
-  return data;
-};
-export const getBrandByAdmin = async (id) => {
-  const { data } = await http.get(`/admin/brands/${id}`);
-  return data;
-};
-export const getAllBrands = async () => {
-  const { data } = await http.get(`/admin/all-brands`);
-  return data;
-};
+// export const getBrands = async (page, search) => {
+//   const { data } = await http.get(`/admin/brands?search=${search}&page=${page}`);
+//   return data;
+// };
+// export const getBrandByAdmin = async (id) => {
+//   const { data } = await http.get(`/admin/brands/${id}`);
+//   return data;
+// };
+// export const getAllBrands = async () => {
+//   const { data } = await http.get(`/admin/all-brands`);
+//   return data;
+// };
 
-export const addBrand = async (payload) => {
-  const { data } = await http.post(`/admin/brands`, payload);
-  return data;
-};
-export const updateBrand = async ({ currentSlug, ...payload }) => {
-  const { data } = await http.put(`/admin/brands/${currentSlug}`, payload);
-  return data;
-};
-export const deleteBrand = async (slug) => {
-  const { data } = await http.delete(`/admin/brands/${slug}`);
-  return data;
-};
+// export const addBrand = async (payload) => {
+//   const { data } = await http.post(`/admin/brands`, payload);
+//   return data;
+// };
+// export const updateBrand = async ({ currentSlug, ...payload }) => {
+//   const { data } = await http.put(`/admin/brands/${currentSlug}`, payload);
+//   return data;
+// };
+// export const deleteBrand = async (slug) => {
+//   const { data } = await http.delete(`/admin/brands/${slug}`);
+//   return data;
+// };
 
 // categories
 export const getCategories = async (page, search) => {

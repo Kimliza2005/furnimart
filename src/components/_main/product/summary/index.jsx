@@ -46,7 +46,7 @@ ProductDetailsSumary.propTypes = {
   id: PropTypes.string.isRequired,
   totalReviews: PropTypes.number.isRequired,
   totalRating: PropTypes.number.isRequired,
-  brand: PropTypes.object.isRequired,
+  // brand: PropTypes.object.isRequired,
   category: PropTypes.object.isRequired
 };
 
@@ -83,7 +83,7 @@ Incrementer.propTypes = {
   available: PropTypes.number.isRequired
 };
 export default function ProductDetailsSumary({ ...props }) {
-  const { product, isLoading, totalReviews, totalRating, brand, category } = props;
+  const { product, isLoading, totalReviews, totalRating, category } = props;
   const [isClient, setIsClient] = useState(false);
   const [color, setColor] = useState(0);
   const [size, setSize] = useState(0);
@@ -190,12 +190,12 @@ export default function ProductDetailsSumary({ ...props }) {
             </Typography>
           </Stack>
           <Stack spacing={1} my={3}>
-            <Stack direction="row" alignItems="center" spacing={1} mt={1.5}>
+            {/* <Stack direction="row" alignItems="center" spacing={1} mt={1.5}>
               <Typography variant="subtitle1">Brand:</Typography>
               <Typography variant="subtitle1" color="text.secondary" fontWeight={400}>
                 {brand?.name || 'Commercehope'}
               </Typography>
-            </Stack>
+            </Stack> */}
             <Stack direction="row" alignItems="center" spacing={1}>
               <Typography variant="subtitle1">Category:</Typography>
               <Typography variant="subtitle1" color="text.secondary" fontWeight={400}>

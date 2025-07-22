@@ -46,11 +46,14 @@ export default function AdminBestSelling({ ...props }) {
                           border: '1px solid rgba(145, 158, 171, 0.32)',
                           img: {
                             borderRadius: '8px'
-                            // border: "1px solid rgba(145, 158, 171, 0.32)",
                           }
                         }}
                       >
-                        <BlurImage priority src={value.image.url} alt="product" layout="fill" objectFit="cover" />
+                        {value.image?.url ? (
+                          <BlurImage priority src={value.image.url} alt="product" layout="fill" objectFit="cover" />
+                        ) : (
+                          <Box sx={{ width: 64, height: 64, bgcolor: 'grey.200', borderRadius: '8px' }} />
+                        )}
                       </Box>
                     )}
                     <Box>

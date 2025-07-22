@@ -5,25 +5,15 @@
       "path": "/"
     },
     {
-      "title": "Living room",
-      "path": "#"
+      "title": "Categories",
+      "path": "#",
+      "isDropdown": true
     },
     {
-      "title": "Bedroom",
+      "title": "About us",
       "path": "#"
     },
-    {
-      "title": "Office Furniture",
-      "path": "#"
-    },
-    {
-      "title": "Dinning room",
-      "path": "#"
-    },
-    {
-      "title": "Promotions",
-      "path": "#"
-    },
+    
     {
       "title": "Contact us",
       "path": "#"
@@ -59,10 +49,10 @@
     { "name": "Pinterest", "color": "#B7081B", "href": "#" }
   ],
   "company": {
-    "company_name": "Commercehope",
-    "address": "123 Main Street Apartment 567",
+    "company_name": "",
+    "address": "",
     "email": "test@example.com",
-    "phone": "555-1234-2222"
+    "phone": ""
   },
   "footer_links": [
     {

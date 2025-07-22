@@ -36,7 +36,7 @@ export default async function Login() {
                 Login
               </Typography>
               <Typography textAlign="center" color="text.secondary">
-                {/* Login to your account to continue */}
+                Login to your account to continue
               </Typography>
             </Stack>
             <LoginMain />

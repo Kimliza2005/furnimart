@@ -34,7 +34,7 @@ export default function ProductDetailsDialog(props) {
             <ProductDetailsSumary
               id={data?.data?._id}
               product={data?.data}
-              brand={data?.brand}
+              // brand={data?.brand}
               category={data?.category}
               totalRating={data?.totalRating}
               totalReviews={data?.totalReviews}
