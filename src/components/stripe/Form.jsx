@@ -64,8 +64,8 @@ const CheckoutForm = ({ error }) => {
 CheckoutForm.propTypes = {
   error: PropTypes.string
 };
+export default CheckoutForm;
 
-// export default CheckoutForm;
 // import { CardElement } from '@stripe/react-stripe-js';
 // import CheckoutError from './Error';
 // import { Card } from '@mui/material';

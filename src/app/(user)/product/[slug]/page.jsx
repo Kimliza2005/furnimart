@@ -11,11 +11,21 @@ import ProductAdditionalInfo from 'src/components/_main/product/additionalInfo';
 import ProductDetailsCarousel from 'src/components/carousels/details';
 import ProductDetailsSumary from 'src/components/_main/product/summary';
 import HeaderBreadcrumbs from 'src/components/headerBreadcrumbs';
+// export async function generateStaticParams() {
+//   const { data } = await fetch(process.env.BASE_URL + '/api/products-slugs').then((res) => res.json());
+//   return data?.map((product) => ({
+//     slug: product.slug
+//   }));
+// }
 export async function generateStaticParams() {
-  const { data } = await fetch(process.env.BASE_URL + '/api/products-slugs').then((res) => res.json());
-  return data?.map((product) => ({
-    slug: product.slug
-  }));
+  try {
+    const res = await fetch(`${process.env.BASE_URL}/api/products-slugs`);
+    const { data } = await res.json();
+    return data?.map((product) => ({ slug: product.slug })) || [];
+  } catch (error) {
+    console.error('generateStaticParams error:', error.message);
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }) {
