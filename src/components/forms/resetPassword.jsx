@@ -139,7 +139,7 @@
 'use client';
 import React from 'react';
 import { useSearchParams } from 'next/navigation';
-import ResetPasswordForm from 'src/components/forms/ResetPasswordForm';
+import ResetPasswordForm from 'src/components/forms/resetPassword';
 
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();
