@@ -25,7 +25,6 @@ import { LoadingButton } from '@mui/lab';
 import { MdOutlineVisibility } from 'react-icons/md';
 import { MdOutlineVisibilityOff } from 'react-icons/md';
 import { IoMdMale } from 'react-icons/io';
-import { IoMdMail } from 'react-icons/io';
 import { MdLock } from 'react-icons/md';
 import { IoMdFemale } from 'react-icons/io';
 import { IoPerson } from 'react-icons/io5';
@@ -40,47 +39,57 @@ export default function RegisterForm() {
   const dispatch = useDispatch();
   const [loading, setloading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const phoneRegExp =
-    /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
+
+  // Regex: Allow + and digits, 7 to 15 digits total
+  const phoneRegExp = /^\+?[0-9]{7,15}$/;
+
   const RegisterSchema = Yup.object().shape({
     firstName: Yup.string().max(50, 'Too long!').required('First name is required'),
     lastName: Yup.string().max(50, 'Too long!').required('Last name is required'),
-    email: Yup.string().email('Enter valid email').required('Email is required'),
     phone: Yup.string().matches(phoneRegExp, 'Phone number is not valid').required('Phone number is required'),
-    password: Yup.string().required('Password is required').min(8, 'Password should be 8 characters or longer.')
+    password: Yup.string().required('Password is required').min(8, 'Password should be 8 characters or longer.'),
+    gender: Yup.string().oneOf(['male', 'female', 'other']).required('Gender is required')
   });
+
   const formik = useFormik({
     initialValues: {
       firstName: '',
       lastName: '',
       phone: '',
       gender: 'male',
-      email: '',
       password: ''
     },
     validationSchema: RegisterSchema,
     onSubmit: async (values) => {
       setloading(true);
       await mutate({
-        ...values
+        firstName: values.firstName,
+        lastName: values.lastName,
+        phone: values.phone,
+        gender: values.gender,
+        password: values.password
       });
     }
   });
+
   const { mutate } = useMutation(api.register, {
     onSuccess: async (data) => {
       dispatch(setLogin(data.user));
       await createCookies('token', data.token);
-      toast.success('OTP sent to your email' + ' ' + data.user.firstName);
+      toast.success('OTP sent to your phone, ' + data.user.firstName);
       setloading(false);
       router.push(redirect ? `/auth/verify-otp?redirect=${redirect}` : `/auth/verify-otp`);
     },
     onError: (err) => {
-      const message = JSON.stringify(err.response.data.message);
-      toast.error(message ? JSON.parse(message) : 'Something went wrong!');
+      const message = JSON.stringify(err.response?.data?.message);
+      // toast.error(message ? JSON.parse(message) : 'Something went wrong!');
+      toast.error(err.response?.data?.message || 'Something went wrong!');
       setloading(false);
     }
   });
+
   const { errors, touched, handleSubmit, values, getFieldProps } = formik;
+
   return (
     <FormikProvider value={formik}>
       <Form autoComplete="off" noValidate onSubmit={handleSubmit}>
@@ -127,6 +136,7 @@ export default function RegisterForm() {
               />
             </Stack>
           </Stack>
+
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
             <Stack gap={0.5} width={1}>
               <Typography variant="overline" color="text.primary" htmlFor="gender" component={'label'}>
@@ -147,7 +157,7 @@ export default function RegisterForm() {
                       ) : values.gender === 'female' ? (
                         <IoMdFemale size={24} />
                       ) : (
-                        <FaTransgender />
+                        <FaTransgender size={24} />
                       )}
                     </InputAdornment>
                   )
@@ -162,7 +172,7 @@ export default function RegisterForm() {
             </Stack>
             <Stack gap={0.5} width={1}>
               <Typography variant="overline" color="text.primary" htmlFor="phone" component={'label'}>
-                Phone
+                Phone Number
               </Typography>
               <TextField
                 fullWidth
@@ -181,27 +191,7 @@ export default function RegisterForm() {
               />
             </Stack>
           </Stack>
-          <Stack gap={0.5} width={1}>
-            <Typography variant="overline" color="text.primary" htmlFor="email" component={'label'}>
-              Email
-            </Typography>
-            <TextField
-              id="email"
-              fullWidth
-              autoComplete="username"
-              type="email"
-              {...getFieldProps('email')}
-              error={Boolean(touched.email && errors.email)}
-              helperText={touched.email && errors.email}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <IoMdMail size={24} />
-                  </InputAdornment>
-                )
-              }}
-            />
-          </Stack>
+
           <Stack gap={0.5} width={1}>
             <Typography variant="overline" color="text.primary" htmlFor="password" component={'label'}>
               Password
@@ -238,13 +228,11 @@ export default function RegisterForm() {
 
         <Typography variant="subtitle2" mt={3} textAlign="center">
           Already have an account? &nbsp;
-          <Link
-            href={`/auth/login${router.query?.redirect ? '?redirect=' + router.query?.redirect : ''}`}
-            component={RouterLink}
-          >
+          <Link href={`/auth/login${redirect ? '?redirect=' + redirect : ''}`} component={RouterLink}>
             Login
           </Link>
         </Typography>
+
         <Typography variant="body2" align="center" color="text.secondary" mt={2}>
           By registering, I agree to Commercehope&nbsp;
           <Link underline="always" color="text.primary" href="#" fontWeight={700}>

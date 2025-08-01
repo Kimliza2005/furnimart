@@ -19,7 +19,6 @@ import { useSearchParams } from 'next/navigation';
 
 const TABLE_HEAD = [
   { id: 'name', label: 'User', alignRight: false, sort: true },
-  { id: 'email', label: 'Email', alignRight: false, sort: true },
   { id: 'phone', label: 'phone', alignRight: false, sort: false },
   { id: 'orders', label: 'Orders', alignRight: false, sort: true },
   { id: 'role', label: 'Role', alignRight: false, sort: true },
