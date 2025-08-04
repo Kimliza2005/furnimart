@@ -67,7 +67,7 @@ export default function UserRow({ isLoading, row, setId }) {
           </Typography>
         </Box>
       </TableCell>
-      <TableCell style={{ minWidth: 160 }}>{isLoading ? <Skeleton variant="text" /> : row?.email}</TableCell>
+      {/* <TableCell style={{ minWidth: 160 }}>{isLoading ? <Skeleton variant="text" /> : row?.email}</TableCell> */}
       <TableCell style={{ minWidth: 80 }}>{isLoading ? <Skeleton variant="text" /> : row?.phone}</TableCell>
       <TableCell style={{ minWidth: 40 }}>{isLoading ? <Skeleton variant="text" /> : row?.totalOrders || 0}</TableCell>
       <TableCell style={{ minWidth: 40, textTransform: 'capitalize' }}>

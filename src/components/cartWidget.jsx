@@ -23,7 +23,7 @@ export default function CartWidget({ ...props }) {
   }, [checkout]);
 
   return (
-    <IconButton onClick={() => router.push('#')} color="default" name="cart">
+    <IconButton onClick={() => router.push('/cart')} color="default" name="cart">
       <Badge badgeContent={totalItems} color="primary" showZero>
         <HiOutlineShoppingBag />
       </Badge>

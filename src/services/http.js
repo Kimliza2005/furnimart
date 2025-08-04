@@ -21,19 +21,18 @@ function getToken() {
 }
 // for hosting and production
 // const baseURL = process.env.BASE_URL;
+// const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+// const http = axios.create({
+//   baseURL: baseURL + `/api`,
+//   timeout: 30000
+// });
+
+// // // for testing local development
 const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
 const http = axios.create({
   baseURL: baseURL + `/api`,
   timeout: 30000
 });
-
-// // for testing local development
-// const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
-// const http = axios.create({
-//   baseURL: baseURL, //do NOT add /api here since it's already in NEXT_PUBLIC_BASE_URL
-//   timeout: 30000,
-// });
-
 http.interceptors.request.use(
   (config) => {
     const token = getToken();
