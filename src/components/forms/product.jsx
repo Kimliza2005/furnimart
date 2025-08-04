@@ -82,7 +82,7 @@ export default function ProductForm({
     metaTitle: Yup.string().required('Meta title is required'),
     metaDescription: Yup.string().required('Meta description is required'),
     images: Yup.array().min(1, 'Images is required'),
-    sku: Yup.string().required('Sku is required'),
+    // sku: Yup.string().required('Sku is required'),
     available: Yup.number().required('Quantaty is required'),
     colors: Yup.array().required('Color is required'),
     sizes: Yup.array().required('Size is required'),
@@ -109,7 +109,7 @@ export default function ProductForm({
       status: currentProduct?.status || STATUS_OPTIONS[0],
       blob: currentProduct?.blob || [],
       isFeatured: currentProduct?.isFeatured || false,
-      sku: currentProduct?.sku || '',
+      // sku: currentProduct?.sku || '',
       price: currentProduct?.price || '',
       priceSale: currentProduct?.priceSale || '',
       colors: currentProduct?.colors || [],
@@ -495,20 +495,7 @@ export default function ProductForm({
                             )}
                           </div>
                         </Grid>
-                        <Grid item xs={12} md={4}>
-                          <div>
-                            <LabelStyle component={'label'} htmlFor="product-sku">
-                              {'Product Sku'}
-                            </LabelStyle>
-                            <TextField
-                              id="product-sku"
-                              fullWidth
-                              {...getFieldProps('sku')}
-                              error={Boolean(touched.sku && errors.sku)}
-                              helperText={touched.sku && errors.sku}
-                            />
-                          </div>
-                        </Grid>
+                        
                         <Grid item xs={12} md={12}>
                           {isInitialized ? (
                             <Skeleton variant="text" width={70} />
@@ -780,7 +767,7 @@ ProductForm.propTypes = {
     status: PropTypes.string,
     blob: PropTypes.array,
     isFeatured: PropTypes.bool,
-    sku: PropTypes.string,
+    // sku: PropTypes.string,
     price: PropTypes.number,
     priceSale: PropTypes.number,
     colors: PropTypes.arrayOf(PropTypes.string),
