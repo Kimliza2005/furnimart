@@ -27,12 +27,17 @@ function getToken() {
 //   timeout: 30000
 // });
 
-// // // for testing local development
-const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+
+// for testing local development
+      // const baseURL = process.env.BASE_URL;
+      // const baseURL = 'http://localhost:5000';
+      // const baseURL = 'https://b2bfurnimart-be.onrender.com' ;
+const baseURL = process.env.NEXT_PUBLIC_BASE_URL  
 const http = axios.create({
   baseURL: baseURL + `/api`,
   timeout: 30000
 });
+
 http.interceptors.request.use(
   (config) => {
     const token = getToken();

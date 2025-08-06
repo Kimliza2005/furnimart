@@ -47,13 +47,13 @@ export const navlinks = [
     icon: <TbCategory2 />,
     isSearch: true
   },
-  {
-    id: 3,
-    title: 'Brands',
-    slug: '/brands',
-    icon: <FaRegBuilding />,
-    isSearch: true
-  },
+  // {
+  //   id: 3,
+  //   title: 'Brands',
+  //   slug: '/brands',
+  //   icon: <FaRegBuilding />,
+  //   isSearch: true
+  // },
   {
     id: 4,
     title: 'Products',

@@ -4,7 +4,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import toast from 'react-hot-toast';
 import { capitalCase } from 'change-case';
-import { Form, FormikProvider, useFormik } from 'formik';
+import { Form, FormikProvider, useFormik, FieldArray } from 'formik';
 // mui
 import { styled } from '@mui/material/styles';
 import { LoadingButton } from '@mui/lab';
@@ -33,6 +33,7 @@ import UploadMultiFile from 'src/components/upload/UploadMultiFile';
 import { fCurrency } from 'src/utils/formatNumber';
 import axios from 'axios';
 import { generateSlug } from 'src/utils/slugify';
+
 // ----------------------------------------------------------------------
 
 const STATUS_OPTIONS = ['sale', 'new', 'regular', 'disabled'];
@@ -88,7 +89,14 @@ export default function ProductForm({
     colors: Yup.array().required('Color is required'),
     sizes: Yup.array().required('Size is required'),
     price: Yup.number().required('Price is required'),
-    priceSale: Yup.number().required('Sale price is required')
+    priceSale: Yup.number().required('Sale price is required'),
+    wholesalePrice: Yup.number().min(0).required('Wholesale price is required'),
+    tierPrices: Yup.array().of(
+      Yup.object().shape({
+        minQty: Yup.number().min(1).required('Required'),
+        pricePerUnit: Yup.number().min(0).required('Required'),
+      })
+    ),
     // .required('Sale price is required')
     // .lessThan(Yup.ref('price'), 'Sale price should be smaller than price')
   });
@@ -114,6 +122,8 @@ export default function ProductForm({
       // sku: currentProduct?.sku || '',
       price: currentProduct?.price || '',
       priceSale: currentProduct?.priceSale || '',
+      wholesalePrice: currentProduct?.wholesalePrice || 0,
+      tierPrices: currentProduct?.tierPrices || [], // array of { minQty, pricePerUnit }
       colors: currentProduct?.colors || [],
       // sizes: currentProduct?.sizes || '',
       sizes: currentProduct?.sizes || [],
@@ -497,7 +507,7 @@ export default function ProductForm({
                             )}
                           </div>
                         </Grid>
-                        
+
                         <Grid item xs={12} md={12}>
                           {isInitialized ? (
                             <Skeleton variant="text" width={70} />
@@ -712,6 +722,109 @@ export default function ProductForm({
                       error={Boolean(touched.priceSale && errors.priceSale)}
                       helperText={touched.priceSale && errors.priceSale}
                     />
+                  </div>
+                  <div>
+                    <div>
+                      <LabelStyle component="label" htmlFor="wholesale-price">
+                        {'Wholesale Price'}
+                      </LabelStyle>
+                      <TextField
+                        id="wholesale-price"
+                        fullWidth
+                        placeholder="0.00"
+                        {...getFieldProps('wholesalePrice')}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              {fCurrency(0)?.split('0')[0]}
+                            </InputAdornment>
+                          ),
+                          type: 'number'
+                        }}
+                        error={Boolean(touched.wholesalePrice && errors.wholesalePrice)}
+                        helperText={touched.wholesalePrice && errors.wholesalePrice}
+                      />
+                    </div>
+
+                    <div style={{ marginTop: 24 }}>
+                      <FieldArray name="tierPrices">
+                        {({ push, remove, form }) => (
+                          <>
+                            <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                              Tier Prices (Bulk Discounts)
+                            </Typography>
+
+                            {form.values.tierPrices.map((tier, index) => (
+                              <Stack key={index} direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                                <div>
+                                  <LabelStyle component="label" htmlFor={`tier-minQty-${index}`}>
+                                    Min Quantity
+                                  </LabelStyle>
+                                  <TextField
+                                    id={`tier-minQty-${index}`}
+                                    placeholder="1"
+                                    size="small"
+                                    {...getFieldProps(`tierPrices[${index}].minQty`)}
+                                    type="number"
+                                    error={Boolean(
+                                      touched.tierPrices?.[index]?.minQty && errors.tierPrices?.[index]?.minQty
+                                    )}
+                                    helperText={
+                                      touched.tierPrices?.[index]?.minQty && errors.tierPrices?.[index]?.minQty
+                                    }
+                                    sx={{ width: 120 }}
+                                  />
+                                </div>
+
+                                <div>
+                                  <LabelStyle component="label" htmlFor={`tier-pricePerUnit-${index}`}>
+                                    Price Per Unit
+                                  </LabelStyle>
+                                  <TextField
+                                    id={`tier-pricePerUnit-${index}`}
+                                    placeholder="0.00"
+                                    size="small"
+                                    {...getFieldProps(`tierPrices[${index}].pricePerUnit`)}
+                                    type="number"
+                                    InputProps={{
+                                      startAdornment: (
+                                        <InputAdornment position="start">
+                                          {fCurrency(0)?.split('0')[0]}
+                                        </InputAdornment>
+                                      )
+                                    }}
+                                    error={Boolean(
+                                      touched.tierPrices?.[index]?.pricePerUnit && errors.tierPrices?.[index]?.pricePerUnit
+                                    )}
+                                    helperText={
+                                      touched.tierPrices?.[index]?.pricePerUnit &&
+                                      errors.tierPrices?.[index]?.pricePerUnit
+                                    }
+                                    sx={{ width: 140 }}
+                                  />
+                                </div>
+
+                                <Chip
+                                  label="Remove"
+                                  color="error"
+                                  onClick={() => remove(index)}
+                                  clickable
+                                  sx={{ height: 40, mt: 3 }}
+                                />
+                              </Stack>
+                            ))}
+
+                            <Chip
+                              label="+ Add Tier Price"
+                              color="primary"
+                              onClick={() => push({ minQty: '', pricePerUnit: '' })}
+                              clickable
+                            />
+                          </>
+                        )}
+                      </FieldArray>
+                    </div>
+
                   </div>
                   <div>
                     <FormGroup>
