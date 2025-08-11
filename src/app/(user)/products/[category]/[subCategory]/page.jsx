@@ -15,26 +15,17 @@ import ProductList from 'src/components/_main/products';
 //     category: cat.parentCategory.slug
 //   }));
 // }
-
 export async function generateStaticParams() {
-  try {
-    const res = await fetch(`${process.env.BASE_URL}/api/subcategories-slugs`);
-    if (!res.ok) throw new Error(`Failed to fetch slugs: ${res.status}`);
-    
-    const { data } = await res.json();
-    
-    return (data || [])
-      .filter(
-        (cat) => cat && cat.slug && cat.parentCategory && cat.parentCategory.slug
-      )
-      .map((cat) => ({
-        subCategory: cat.slug,
-        category: cat.parentCategory.slug
-      }));
-  } catch (error) {
-    console.error("Error in generateStaticParams:", error);
-    return [];
-  }
+  const { data } = await fetch(process.env.BASE_URL + '/api/subcategories-slugs').then((res) => res.json());
+
+  if (!data || !Array.isArray(data)) return [];
+
+  return data
+    .filter(cat => cat && cat.slug && cat.parentCategory && cat.parentCategory.slug)
+    .map(cat => ({
+      subCategory: cat.slug,
+      category: cat.parentCategory.slug
+    }));
 }
 
 export async function generateMetadata({ params }) {
