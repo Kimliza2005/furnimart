@@ -6,7 +6,7 @@ import { Container } from '@mui/material';
 // components
 import Hero from 'src/components/_main/home/hero';
 import Categories from 'src/components/_main/home/categories';
-// import BestSeller from 'src/components/_main/home/bestSeller';
+import BestSeller from 'src/components/_main/home/bestSeller';
 import Banner from 'src/components/_main/home/banner';
 import TopCollections from 'src/components/_main/home/topCollections';
 // import Brands from 'src/components/_main/home/brands';
@@ -26,7 +26,7 @@ export default async function IndexPage() {
       </Container>
       <Banner />
       <Container fixed>
-        <Suspense>{/* <BestSeller /> */}</Suspense>
+         <BestSeller />
         <Suspense>{/* <Brands /> */}</Suspense>
         <WhyUs />
       </Container>

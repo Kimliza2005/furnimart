@@ -97,6 +97,9 @@ export default function ProductForm({
         pricePerUnit: Yup.number().min(0).required('Required'),
       })
     ),
+    weight: Yup.number()
+      .min(0, 'Weight must be at least 0')
+      .required('Weight is required'),
     // .required('Sale price is required')
     // .lessThan(Yup.ref('price'), 'Sale price should be smaller than price')
   });
@@ -128,7 +131,8 @@ export default function ProductForm({
       // sizes: currentProduct?.sizes || '',
       sizes: currentProduct?.sizes || [],
       available: currentProduct?.available || '',
-      images: currentProduct?.images || []
+      images: currentProduct?.images || [],
+      weight: currentProduct?.weight || '',
     },
 
     validationSchema: NewProductSchema,
@@ -507,6 +511,30 @@ export default function ProductForm({
                             )}
                           </div>
                         </Grid>
+                        <Grid item xs={12} md={4}>
+                          <div>
+                            {isInitialized ? (
+                              <Skeleton variant="text" width={80} />
+                            ) : (
+                              <LabelStyle component={'label'} htmlFor="weight">
+                                {'Weight (kg)'}
+                              </LabelStyle>
+                            )}
+                            {isInitialized ? (
+                              <Skeleton variant="rectangular" width="100%" height={40} />
+                            ) : (
+                              <TextField
+                                id="weight"
+                                type="number"
+                                fullWidth
+                                {...getFieldProps('weight')}
+                                error={Boolean(touched.weight && errors.weight)}
+                                helperText={touched.weight && errors.weight}
+                                inputProps={{ step: '0.01', min: '0' }}
+                              />
+                            )}
+                          </div>
+                        </Grid>
 
                         <Grid item xs={12} md={12}>
                           {isInitialized ? (
@@ -615,6 +643,7 @@ export default function ProductForm({
                             )}
                           </div>
                         </Grid>
+                        
                       </Grid>
                     </div>
                   </Stack>

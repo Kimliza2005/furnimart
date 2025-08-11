@@ -99,7 +99,7 @@ export default function IncomeChart({ data, isLoading }) {
               series={[
                 {
                   name: 'income',
-                  data: data[seriesData]
+                  data: data && data[seriesData] ? data[seriesData] : []
                 }
               ]}
               options={chartOptions}
