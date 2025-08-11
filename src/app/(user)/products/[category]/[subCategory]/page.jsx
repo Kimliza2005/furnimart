@@ -8,12 +8,33 @@ import Filter from 'src/components/_main/products/filters';
 import HeaderBreadcrumbs from 'src/components/headerBreadcrumbs';
 import ProductList from 'src/components/_main/products';
 
+// export async function generateStaticParams() {
+//   const { data } = await fetch(process.env.BASE_URL + '/api/subcategories-slugs').then((res) => res.json());
+//   return data?.map((cat) => ({
+//     subCategory: cat.slug,
+//     category: cat.parentCategory.slug
+//   }));
+// }
+
 export async function generateStaticParams() {
-  const { data } = await fetch(process.env.BASE_URL + '/api/subcategories-slugs').then((res) => res.json());
-  return data?.map((cat) => ({
-    subCategory: cat.slug,
-    category: cat.parentCategory.slug
-  }));
+  try {
+    const res = await fetch(`${process.env.BASE_URL}/api/subcategories-slugs`);
+    if (!res.ok) throw new Error(`Failed to fetch slugs: ${res.status}`);
+    
+    const { data } = await res.json();
+    
+    return (data || [])
+      .filter(
+        (cat) => cat && cat.slug && cat.parentCategory && cat.parentCategory.slug
+      )
+      .map((cat) => ({
+        subCategory: cat.slug,
+        category: cat.parentCategory.slug
+      }));
+  } catch (error) {
+    console.error("Error in generateStaticParams:", error);
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }) {
